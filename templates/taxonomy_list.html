@@ -3,9 +3,9 @@
 {% block content %}
 
 <div class="flex flex-col items-center mt-10">
-    <h1>{{ <content.translate value={taxonomy.name} ctx={ctx} /> | title }}</h1>
+    <h1 class="text-center">{{ <content.translate value={taxonomy.name} ctx={ctx} /> | title }}</h1>
 
-    <div class="flex grid-flow-row space-x-6 pl-1 mb-2">
+    <div class="flex flex-wrap justify-center gap-3 mb-2">
     {% for term in terms %}
     {{ <content.term term={term} ctx={ctx} />}}
     {% endfor %}

@@ -3,7 +3,7 @@
 {% block content %}
 
 <div class="flex flex-col items-center mt-10">
-    {% if section.title %}<h1>{{ <content.translate value={section.title} ctx={ctx} /> | title }}</h1>{% endif %}
+    {% if section.title %}<h1 class="text-center">{{ <content.translate value={section.title} ctx={ctx} /> | title }}</h1>{% endif %}
 
     <p>{{ section.content | safe }}</p>
 
@@ -11,7 +11,7 @@
     {% if section.extra?.tags_taxonomy %}
     {% set tags = get_taxonomy(kind=section.extra.tags_taxonomy, lang=lang) %}
     {% if tags.items | length > 1 %}
-    <div class="flex flex-wrap justify-center flex-row gap-x-7 gap-y-5 mt-6 mb-6">
+    <div class="flex flex-wrap justify-center flex-row gap-3 mt-6 mb-6">
         {% for item in tags.items %}
         {{ <content.term term={item} ctx={ctx} /> }}
         {% endfor %}

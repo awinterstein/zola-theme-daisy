@@ -76,6 +76,8 @@ enable_theme_switching = true
 
 There will be a dropdown in the navbar then, for the visitors to select form the color schemes.
 
+The selection is saved in the browser of the visitor. It is ignored, if it is not part of the `themes` list anymore or if you disable the switching. To offer only some of the color schemes, set your own `themes` list in the `[extra]` section.
+
 ### Languages
 
 To enable support for multiple languages, simply set the default language and add language settings for all your additional languages:
@@ -254,6 +256,24 @@ If you write your own templates, you can use the components of the theme in them
 ```
 
 Components cannot access the variables of the page, such as the language or the translations. Hence, the theme collects everything they need in the variable `ctx`. It is already defined in every template that extends one of the theme's templates, so you only need to pass it on with `ctx={ctx}`.
+
+### Colors and Font
+
+If you add own styles, use the [color classes and variables of DaisyUI](https://daisyui.com/docs/colors/) instead of fixed colors, so that they work with all color schemes. There are some additional variables starting with `--ws-` for colors that DaisyUI has no name for (e.g., for the headings). They are only set in the color schemes `winterstein-light` and `winterstein-dark` and always need a fallback:
+
+```css
+.my-title {
+    color: var(--ws-heading, var(--color-base-content));
+}
+```
+
+The theme includes the font [Inter](https://rsms.me/inter/) (see its [license](static/fonts/inter-license.txt)). It is loaded from your own website and not from any other server. To use another font, overwrite the variable `--font-sans` in your own stylesheet:
+
+```css
+:root {
+    --font-sans: Georgia, serif;
+}
+```
 
 ## Upgrading from Version 1
 

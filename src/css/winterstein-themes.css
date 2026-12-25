@@ -1,0 +1,125 @@
+/*
+ * The color schemes winterstein-light and winterstein-dark.
+ *
+ * DaisyUI variables are used for all colors, for which DaisyUI has a name. The --ws- variables are only for the remaining
+ * ones. They exist in these two themes only. Hence, they always need a DaisyUI color as fallback where they are used, e.g.:
+ * var(--ws-heading, var(--color-base-content))
+ */
+
+@plugin "/usr/local/lib/node_modules/daisyui/theme" {
+    name: "winterstein-light";
+    color-scheme: light;
+
+    --color-base-100: #fbf4ee;
+    --color-base-200: #ffffff;
+    --color-base-300: #e3d3cc;
+    --color-base-content: #22092b;
+    --color-primary: #3b1647;
+    --color-primary-content: #ffffff;
+    --color-secondary: #ffb27a;
+    --color-secondary-content: #22092b;
+    --color-accent: #297568;
+    --color-accent-content: #ffffff;
+    --color-neutral: #22092b;
+    --color-neutral-content: #fbf4ee;
+    --color-info: #297568;
+    --color-info-content: #ffffff;
+    --color-success: #2e6b2f;
+    --color-success-content: #ffffff;
+    --color-warning: #8a5300;
+    --color-warning-content: #ffffff;
+    --color-error: #b3261e;
+    --color-error-content: #ffffff;
+
+    --radius-selector: 99px;
+    --radius-field: 8px;
+    --radius-box: 12px;
+    --size-selector: 0.25rem;
+    --size-field: 0.25rem;
+    --border: 1px;
+    --depth: 0;
+    --noise: 0;
+
+    /* colors daisyUI has no name for */
+    --ws-key: #297568;
+    --ws-heading: #3b1647;
+    --ws-subheading: #3b1647;
+    --ws-muted: #6b5570;
+    --ws-link-accent: #3b1647;
+    --ws-focus: #3b1647;
+    --ws-nav-focus: var(--color-secondary);
+    --ws-footer: #f3e8e1;
+    --ws-primary-hover: #5c2a70;
+    --ws-accent-hover: #1f5a50;
+    --ws-code-keyword: #3b1647;
+    --ws-code-function: #9d5725;
+}
+
+@plugin "/usr/local/lib/node_modules/daisyui/theme" {
+    name: "winterstein-dark";
+    color-scheme: dark;
+
+    --color-base-100: #150719;
+    --color-base-200: #230f2a;
+    --color-base-300: #573562;
+    --color-base-content: #fbf4ee;
+    --color-primary: #3b1647;
+    --color-primary-content: #ffffff;
+    --color-secondary: #ffb27a;
+    --color-secondary-content: #150719;
+    --color-accent: #7fd1c3;
+    --color-accent-content: #150719;
+    --color-neutral: #3a1f45;
+    --color-neutral-content: #fbf4ee;
+    --color-info: #7fd1c3;
+    --color-info-content: #150719;
+    --color-success: #8fd694;
+    --color-success-content: #150719;
+    --color-warning: #ffd166;
+    --color-warning-content: #150719;
+    --color-error: #ffb4ab;
+    --color-error-content: #150719;
+
+    --radius-selector: 99px;
+    --radius-field: 8px;
+    --radius-box: 12px;
+    --size-selector: 0.25rem;
+    --size-field: 0.25rem;
+    --border: 1px;
+    --depth: 0;
+    --noise: 0;
+
+    /* colors daisyUI has no name for */
+    --ws-key: #7fd1c3;
+    --ws-heading: #ffb27a;
+    --ws-subheading: #fbf4ee;
+    --ws-muted: #c4b1c8;
+    --ws-link-accent: #d3a6e3;
+    --ws-focus: #ffb27a;
+    --ws-nav-focus: var(--color-secondary);
+    --ws-footer: #230f2a;
+    --ws-primary-hover: #5c2a70;
+    --ws-accent-hover: #a9e3d9;
+    --ws-code-keyword: #d3a6e3;
+    --ws-code-function: #ffb27a;
+}
+
+/*
+ * The --ws- colors would also be set for another color scheme, if a winterstein theme is the default theme of a website, or if
+ * the other one is used within a page with a winterstein theme. This clears them, so that the DaisyUI colors are used then.
+ */
+[data-theme]:not([data-theme^="winterstein-"]),
+:root:has(input.theme-controller:checked:not([value^="winterstein-"])) {
+    --ws-key: initial;
+    --ws-heading: initial;
+    --ws-subheading: initial;
+    --ws-muted: initial;
+    --ws-link-accent: initial;
+    --ws-focus: initial;
+    --ws-nav-focus: initial;
+    --ws-footer: initial;
+    --ws-primary-hover: initial;
+    --ws-accent-hover: initial;
+    --ws-code-keyword: initial;
+    --ws-code-function: initial;
+}

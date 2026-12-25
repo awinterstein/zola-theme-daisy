@@ -3,9 +3,9 @@
 {% block content %}
 
 {% block breadcrumb %}
-<div class="breadcrumbs text-sm">
+<div class="breadcrumbs ws-muted text-sm">
     <ul>
-        <li><a href="{{ <content.base_path ctx={ctx} /> }}{% if lang != config.default_language%}{{ lang }}{% endif %}">Home</a></li>
+        <li><a class="breadcrumb-path" href="{{ <content.base_path ctx={ctx} /> }}{% if lang != config.default_language%}{{ lang }}{% endif %}">Home</a></li>
         {% set current = section | default(value=page) %}
         {% for ancestor in current.ancestors %}
         {% if loop.first %}
@@ -14,15 +14,15 @@
         {% set section = get_section(path=ancestor | replace(from="." ~ lang ~ ".md", to=".md"), lang=lang) %}
         <li><a class="breadcrumb-path" href="{{ section.permalink }}">{{ section.title }}</a></li>
         {% endfor %}
-        <li><a class="breadcrumb-path active" href="{{ current.permalink }}">{{ current.title }}</a></li>
+        <li><a class="breadcrumb-path text-base-content" aria-current="page" href="{{ current.permalink }}">{{ current.title }}</a></li>
     </ul>
 </div>
 {% endblock breadcrumb %}
 
 <h1>{{ page.title}}</h1>
 
-{# Metadata (date, authors, word count, read time, tags) #}
-<div class="flex flex-wrap space-x-6 gap-y-2 pl-1 mb-4">
+{# Metadata (date, authors, word count, read time) #}
+<div class="ws-muted flex flex-wrap gap-x-6 gap-y-2 mb-4">
     {% if page.date %}
     <span class="flex items-center whitespace-nowrap">
         {{ <content.icon id="calendar" ctx={ctx} /> }}
@@ -51,18 +51,18 @@
     </span>
     {% endif %}
 
-    {# Show all taxonomy elements of the page as tags, if there are any #}
-    {% if page.taxonomies | length > 0 %}
+</div>
+
+{# Show all taxonomy elements of the page as tags, if there are any #}
+{% if page.taxonomies | length > 0 %}
+<div class="flex flex-wrap gap-2 mb-6">
     {% for taxonomy, elements in page.taxonomies %}
     {% for element in elements %}
-    <span class="flex items-center whitespace-nowrap">
-        {{ <content.icon id="tag" ctx={ctx} /> }}
-        <a href="{{ get_taxonomy_url(kind=taxonomy, term=element, lang=lang) }}" class="no-underline hover:underline">{{ <content.translate value={element} ctx={ctx} /> }}</a>
-    </span>
+    <a href="{{ get_taxonomy_url(kind=taxonomy, term=element, lang=lang) }}" class="badge ws-tag">{{ <content.translate value={element} ctx={ctx} /> }}</a>
     {% endfor %}
     {% endfor %}
-    {% endif %}
 </div>
+{% endif %}
 
 {% block page_content %}
 {{ page.content | safe }}

@@ -1,16 +1,11 @@
 function themeBtn() {
-    (function (theme = localStorage.getItem("theme")) {
-        if (theme != undefined && theme != "") {
-            if (localStorage.getItem("theme") && localStorage.getItem("theme") != "") {
-                document.documentElement.setAttribute("data-theme", theme);
-                [...document.querySelectorAll("[data-set-theme='" + theme.toString() + "']")].forEach(el => {
-                    el.classList.add("btn-active")
-                    el.classList.add("btn-primary")
-                    el.classList.add("menu-active")
-                });
-            }
-        }
-    })();
+    // mark the currently selected theme (it was already set by the script in the HTML header)
+    const theme = document.documentElement.getAttribute("data-theme");
+    [...document.querySelectorAll("[data-set-theme]")].filter(el => el.getAttribute("data-set-theme") == theme).forEach(el => {
+        el.classList.add("btn-active")
+        el.classList.add("btn-primary")
+        el.classList.add("menu-active")
+    });
     [...document.querySelectorAll("[data-set-theme]")].forEach(el => {
         el.addEventListener("click", function () {
             newTheme = this.getAttribute("data-set-theme")

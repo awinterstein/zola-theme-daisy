@@ -45,23 +45,23 @@
 {% if ctx.lang == ctx.config.default_language %}{% set language_url_part = '' %}{% else %}{% set language_url_part = ctx.lang ~ '/' %}{% endif %} {# Empty for default language and language for others. #}
 
 {% if ctx.current_path and ((entry.url !="" and entry.url in ctx.current_path) or (entry.url=="" and ctx.current_path | trim_end(pat=ctx.lang ~'/') | trim_end(pat='/' )=="" )) %}
-    {# Highlight button, if button URL is part of the current path. #}
-    {% set button_class = "bg-secondary text-secondary-content no-underline px-3 rounded-md" %}
+    {# Highlight button, if button URL is part of the current path. The value is "page" for the page itself and "true" for the pages below it. #}
+    {% if ctx.current_path | trim_end(pat='/') == ('/' ~ language_url_part ~ entry.url) | trim_end(pat='/') %}{% set current = "page" %}{% else %}{% set current = "true" %}{% endif %}
 {% else %}
-    {% set button_class = "hover:bg-primary-content hover:text-primary no-underline px-3 rounded-md" %}
+    {% set current = "" %}
 {% endif %}
 
 {% if entry.submenu %}
 <details name="Navbar Menu">
-    <summary class="capitalize {{ button_class }}">{{ text }}</summary>
-    <ul class="bg-primary text-primary-content z-1 w-52 p-2 rounded-none rounded-b-lg shadow-sm overflow-auto">
+    <summary class="capitalize"{% if current %} aria-current="{{ current }}"{% endif %}>{{ text }}</summary>
+    <ul class="bg-primary text-primary-content z-1 w-52 p-2 rounded-none rounded-b-field shadow-sm overflow-auto">
         {% for subentry in entry.submenu %}
             <li>{{ <content.navbar_button entry={subentry} text_class={text_class} ctx={ctx} /> }}</li>
         {% endfor %}
     </ul>
 </details>
 {% else %}
-<a href="{{ <content.base_path ctx={ctx} /> }}{{ language_url_part }}{{ entry.url }}" class="capitalize {{ button_class }}">
+<a href="{{ <content.base_path ctx={ctx} /> }}{{ language_url_part }}{{ entry.url }}" class="capitalize"{% if current %} aria-current="{{ current }}"{% endif %}>
         <span class="{{ text_class }}">{{ text }}</span>
 </a>
 {% endif %}
@@ -81,7 +81,7 @@
 
 {% if entry.submenu %}
 <details{% if selected %} open{% endif %}>
-    <summary class="link no-underline capitalize">{{ text }}</summary>
+    <summary class="capitalize">{{ text }}</summary>
     <ul>
         {% for subentry in entry.submenu %}
         <li>
@@ -91,49 +91,49 @@
     </ul>
 </details>
 {% else %}
-<a href="{{ <content.base_path ctx={ctx} /> }}{{ language_url_part }}{{ entry.url }}" class="link no-underline capitalize {% if selected %}menu-active{% endif %}">
+<a href="{{ <content.base_path ctx={ctx} /> }}{{ language_url_part }}{{ entry.url }}" class="no-underline capitalize {% if selected %}menu-active{% endif %}"{% if selected %} aria-current="true"{% endif %}>
         {{ text }}
 </a>
 {% endif %}
 {% endcomponent content.drawer_button %}
 
 
-{% component content.social_links(ctx) %}
+{% component content.social_links(icon_class="h-7.5 w-7.5", ctx) %}
 {% if ctx.config.extra.social?.codeberg %}
-<a href="{{ ctx.config.extra.social?.codeberg }}" title="Codeberg" target="_blank">{{ <content.icon id="codeberg" class="h-8 w-8" ctx={ctx} /> }}</a>
+<a href="{{ ctx.config.extra.social?.codeberg }}" title="Codeberg" target="_blank" class="ws-contact">{{ <content.icon id="codeberg" class={icon_class} ctx={ctx} /> }}</a>
 {% endif %}
 {% if ctx.config.extra.social?.github %}
-<a href="{{ ctx.config.extra.social?.github }}" title="GitHub" target="_blank">{{ <content.icon id="github" class="h-8 w-8" ctx={ctx} /> }}</a>
+<a href="{{ ctx.config.extra.social?.github }}" title="GitHub" target="_blank" class="ws-contact">{{ <content.icon id="github" class={icon_class} ctx={ctx} /> }}</a>
 {% endif %}
 {% if ctx.config.extra.social?.gitlab %}
-<a href="{{ ctx.config.extra.social?.gitlab }}" title="GitLab" target="_blank">{{ <content.icon id="gitlab" class="h-8 w-8" ctx={ctx} /> }}</a>
+<a href="{{ ctx.config.extra.social?.gitlab }}" title="GitLab" target="_blank" class="ws-contact">{{ <content.icon id="gitlab" class={icon_class} ctx={ctx} /> }}</a>
 {% endif %}
 {% if ctx.config.extra.social?.stackoverflow %}
-<a href="{{ ctx.config.extra.social?.stackoverflow }}" title="Stack Overflow" target="_blank">{{ <content.icon id="stackoverflow" class="h-8 w-8" ctx={ctx} /> }}</a>
+<a href="{{ ctx.config.extra.social?.stackoverflow }}" title="Stack Overflow" target="_blank" class="ws-contact">{{ <content.icon id="stackoverflow" class={icon_class} ctx={ctx} /> }}</a>
 {% endif %}
 {% if ctx.config.extra.social?.mastodon %}
-<a href="{{ ctx.config.extra.social?.mastodon }}" title="Mastodon" target="_blank" rel="me">{{ <content.icon id="mastodon" class="h-8 w-8" ctx={ctx} /> }}</a>
+<a href="{{ ctx.config.extra.social?.mastodon }}" title="Mastodon" target="_blank" class="ws-contact" rel="me">{{ <content.icon id="mastodon" class={icon_class} ctx={ctx} /> }}</a>
 {% endif %}
 {% if ctx.config.extra.social?.linkedin %}
-<a href="{{ ctx.config.extra.social?.linkedin }}" title="LinkedIn" target="_blank">{{ <content.icon id="linkedin" class="h-8 w-8" ctx={ctx} /> }}</a>
+<a href="{{ ctx.config.extra.social?.linkedin }}" title="LinkedIn" target="_blank" class="ws-contact">{{ <content.icon id="linkedin" class={icon_class} ctx={ctx} /> }}</a>
 {% endif %}
 {% if ctx.config.extra.social?.instagram %}
-<a href="{{ ctx.config.extra.social?.instagram }}" title="Instagram" target="_blank">{{ <content.icon id="instagram" class="h-8 w-8" ctx={ctx} /> }}</a>
+<a href="{{ ctx.config.extra.social?.instagram }}" title="Instagram" target="_blank" class="ws-contact">{{ <content.icon id="instagram" class={icon_class} ctx={ctx} /> }}</a>
 {% endif %}
 {% if ctx.config.extra.social?.youtube %}
-<a href="{{ ctx.config.extra.social?.youtube }}" title="YouTube" target="_blank">{{ <content.icon id="youtube" class="h-8 w-8" ctx={ctx} /> }}</a>
+<a href="{{ ctx.config.extra.social?.youtube }}" title="YouTube" target="_blank" class="ws-contact">{{ <content.icon id="youtube" class={icon_class} ctx={ctx} /> }}</a>
 {% endif %}
 {% if ctx.config.extra.social?.signal %}
-<a href="{{ ctx.config.extra.social?.signal }}" title="Signal" target="_blank">{{ <content.icon id="signal" class="h-8 w-8" ctx={ctx} /> }}</a>
+<a href="{{ ctx.config.extra.social?.signal }}" title="Signal" target="_blank" class="ws-contact">{{ <content.icon id="signal" class={icon_class} ctx={ctx} /> }}</a>
 {% endif %}
 {% if ctx.config.extra.social?.telegram %}
-<a href="{{ ctx.config.extra.social?.telegram }}" title="Telegram" target="_blank">{{ <content.icon id="telegram" class="h-8 w-8" ctx={ctx} /> }}</a>
+<a href="{{ ctx.config.extra.social?.telegram }}" title="Telegram" target="_blank" class="ws-contact">{{ <content.icon id="telegram" class={icon_class} ctx={ctx} /> }}</a>
 {% endif %}
 {% if ctx.config.extra.social?.email %}
-<a href="mailto:{{ ctx.config.extra.social?.email }}" title="{{ <content.translate value="Email" ctx={ctx} /> }}" target="_blank">{{ <content.icon id="email" class="h-8 w-8" ctx={ctx} /> }}</a>
+<a href="mailto:{{ ctx.config.extra.social?.email }}" title="{{ <content.translate value="Email" ctx={ctx} /> }}" target="_blank" class="ws-contact">{{ <content.icon id="email" class={icon_class} ctx={ctx} /> }}</a>
 {% endif %}
 {% if ctx.config.extra.social?.phone %}
-<a href="tel:{{ ctx.config.extra.social?.phone }}" title="{{ <content.translate value="Phone" ctx={ctx} /> }}" target="_blank">{{ <content.icon id="phone" label={ctx.i18n.phone} class="h-8 w-8" ctx={ctx} /> }}</a>
+<a href="tel:{{ ctx.config.extra.social?.phone }}" title="{{ <content.translate value="Phone" ctx={ctx} /> }}" target="_blank" class="ws-contact">{{ <content.icon id="phone" label={ctx.i18n.phone} class={icon_class} ctx={ctx} /> }}</a>
 {% endif %}
 {% endcomponent content.social_links %}
 
@@ -141,14 +141,14 @@
 {% component content.cards(pages, ctx) %}
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
     {% for page in pages %}
-    <div class="card card-border bg-base-200 grow basis-0 max-w-100 shadow-xl transform transition duration-500 hover:scale-103">
+    <div class="card card-border bg-base-200 border-base-300 grow basis-0 max-w-100 shadow-lg transform transition duration-500 hover:scale-103 motion-reduce:hover:scale-100">
         <div class="card-body grow">
             <a href="{{ page.permalink }}" class="no-underline">
                 <h2 class="card-title">{{ page.title }}</h2>
             </a>
 
             <!-- Metadata (date and authors) -->
-            <div class="flex flex-wrap space-x-6 pl-1 mb-2">
+            <div class="ws-muted flex flex-wrap gap-x-6 mb-2">
                 {% if page.date %}
                 <span class="flex items-center whitespace-nowrap">
                     {{ <content.icon id="calendar" ctx={ctx} /> }}
@@ -168,20 +168,17 @@
 
             {# Show all taxonomy elements, if there are any #}
             {% if page.taxonomies | length > 0 %}
-            <div class="flex flex-wrap space-x-6 pl-1 mb-2">
+            <div class="flex flex-wrap gap-2 mb-2">
             {% for taxonomy, elements in page.taxonomies %}
             {% for element in elements %}
-            <span class="flex items-center whitespace-nowrap">
-                {{ <content.icon id="tag" ctx={ctx} /> }}
-                <a href="{{ get_taxonomy_url(kind=taxonomy, term=element, lang=ctx.lang) }}" class="no-underline hover:underline">{{ <content.translate value={element} ctx={ctx} /> }}</a>
-            </span>
+            <a href="{{ get_taxonomy_url(kind=taxonomy, term=element, lang=ctx.lang) }}" class="badge ws-tag">{{ <content.translate value={element} ctx={ctx} /> }}</a>
             {% endfor %}
             {% endfor %}
             </div>
             {% endif %}
 
             <div class="card-actions justify-end">
-                <a href="{{ page.permalink }}" class="btn btn-secondary">{{ ctx.i18n.read }}</a>
+                <a href="{{ page.permalink }}" class="btn btn-primary">{{ ctx.i18n.read }}</a>
             </div>
         </div>
     </div>
@@ -190,10 +187,12 @@
 {% endcomponent content.cards %}
 
 
-{% component content.term(term, show_count=true, icon_id="tag", ctx) %}
-<span class="flex items-center whitespace-nowrap">
-    {{ <content.icon id={icon_id} ctx={ctx} /> }}<a href="{{ <content.base_path ctx={ctx} /> }}{{term.path | trim_start(pat="/") }}" class="no-underline hover:underline">{{ <content.translate value={term.name} ctx={ctx} /> }}</a>{% if show_count %}<sup class="ml-1">{{ term.pages | length }}</sup>{% endif %}
-</span>
+{# Shows a taxonomy term as a tag, by default with the number of its pages and without an icon #}
+{% component content.term(term, show_count=true, icon_id="", ctx) %}
+<a href="{{ <content.base_path ctx={ctx} /> }}{{term.path | trim_start(pat="/") }}" class="badge badge-lg ws-tag">
+    {% if icon_id %}{{ <content.icon id={icon_id} class="mr-0" ctx={ctx} /> }}{% endif %}
+    {{ <content.translate value={term.name} ctx={ctx} /> }}{% if show_count %} <sup>{{ term.pages | length }}</sup>{% endif %}
+</a>
 {% endcomponent content.term %}
 
 
@@ -218,7 +217,7 @@
 {% component content.steps_progress(page, vertical=false, ctx) %}
 <ul class="steps {% if vertical %}steps-vertical{% endif %}">
     {{ <content.steps_lower page={page} ctx={ctx} /> }}
-    <li class="step step-secondary pl-4"><a href="{{page.permalink }}" class="font-bold no-underline hover:underline">{{ page.title }}</a></li>
+    <li class="step step-accent pl-4"><a href="{{page.permalink }}" class="font-bold no-underline hover:underline">{{ page.title }}</a></li>
     {{ <content.steps_higher page={page} ctx={ctx} /> }}
 </ul>
 {% endcomponent content.steps_progress %}
@@ -228,7 +227,7 @@
 {% component content.steps_lower(page, ctx) %}
 {% if page.lower %}
 {{ <content.steps_lower page={get_page(path=page.lower.relative_path | replace(from="." ~ ctx.lang ~ ".md", to=".md"), lang=ctx.lang)} ctx={ctx} /> }}
-<li class="step step-secondary pl-4"><a href="{{ page.lower.permalink }}" class="no-underline hover:underline">{{ page.lower.title }}</a></li>
+<li class="step step-accent pl-4"><a href="{{ page.lower.permalink }}" class="no-underline hover:underline">{{ page.lower.title }}</a></li>
 {% endif %}
 {% endcomponent content.steps_lower %}
 

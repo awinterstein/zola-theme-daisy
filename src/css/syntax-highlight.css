@@ -47,7 +47,7 @@
 
     /* comments */
     .z-1 {
-        color: var(--ws-muted, color-mix(in oklab, var(--color-base-content) 75%, transparent));
+        color: var(--ws-muted, color-mix(in oklab, var(--color-base-content) 85%, transparent));
         font-style: italic;
     }
 

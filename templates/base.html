@@ -48,8 +48,10 @@
         {% endif %}
 
         {% if config.extra.enable_theme_switching -%}
-        // try to get theme from local storage and set it (or the default theme) to the HTML element
-        const theme = localStorage.getItem('theme') || default_theme;
+        // use the theme from the local storage, but only if it is (still) one of the themes that can be selected
+        const themes = [{% for theme in config.extra.themes %}'{{ theme.identifier }}'{% if not loop.last %}, {% endif %}{% endfor %}];
+        const saved_theme = localStorage.getItem('theme');
+        const theme = themes.includes(saved_theme) ? saved_theme : default_theme;
         {%- else -%}
         // always use the default theme, as a previously saved theme could not be changed by the visitor
         const theme = default_theme;
@@ -77,12 +79,12 @@
         <input id="main-drawer" type="checkbox" class="drawer-toggle lg:hidden">
         <div class="drawer-content flex min-h-full flex-col"><!-- to expand over the full screen even on short pages -->
             <!-- navbar -->
-            <div class="fixed inset-x-0 top-0 z-10 text-primary-content bg-primary shadow-sm opacity-93">
+            <div class="ws-nav fixed inset-x-0 top-0 z-10 text-primary-content bg-primary shadow-sm">
                 <div class="flex flex-col items-center justify-between">
                     <div class="navbar">
                         <div class="navbar-start">
                             {% if config.title %}<a
-                                class="btn btn-ghost hover:bg-primary-content hover:text-primary text-xl no-underline"
+                                class="btn btn-ghost text-[1.1875rem] font-bold no-underline"
                                 href="{{ <content.base_path ctx={ctx} /> }}{% if lang != config.default_language%}{{ lang }}{% endif %}">{{
                                 config.title }}</a>{% endif %}
                         </div>
@@ -107,7 +109,7 @@
                                 <div tabindex="0"
                                     title="{{ <content.translate value="Change Language" ctx={ctx} /> }}"
                                     role="button"
-                                    class="btn btn-ghost rounded-field hover:bg-primary-content hover:text-primary">{{
+                                    class="btn btn-ghost rounded-field">{{
                                     <content.icon id="translate" ctx={ctx} /> }}</div>
                                 <ul tabindex="0"
                                     class="dropdown-content bg-base-200 text-base-content rounded-box z-1 mt-4 w-52 p-2 shadow-sm overflow-scroll">
@@ -121,7 +123,7 @@
                             {% endif %}
                             {% if config.build_search_index %}
                             <div class="max-md:hidden">
-                                <label tabindex="0" class="input text-primary bg-primary-content focus:outline-teal-500">
+                                <label tabindex="0" class="input bg-base-200 text-base-content">
                                     {{ <content.icon id="search" class="h-[1em] opacity-50" ctx={ctx} /> }}
                                     <input id="desktop-search" type="search" class="search-input grow"
                                         placeholder="{{ <content.translate value="Search" ctx={ctx} /> }}">
@@ -130,14 +132,14 @@
                                 </label>
                             </div>
                             <label id="search-button" for="search-bar" aria-label="open search"
-                                class="btn btn-square btn-ghost swap swap-rotate hover:bg-primary-content hover:text-primary md:hidden">
+                                class="btn btn-square btn-ghost swap swap-rotate md:hidden">
                                 {{ <content.icon id="search" ctx={ctx} /> }}
                             </label>
                             {% endif %}
                             {% endblock navbar_end %}
                             {% if config.extra.navbar?.links or config.extra.enable_theme_switching or config.languages | length > 0 -%}
                             <label for="main-drawer" aria-label="open sidebar"
-                                class="btn btn-square btn-ghost swap swap-rotate hover:bg-primary-content hover:text-primary lg:hidden">
+                                class="btn btn-square btn-ghost swap swap-rotate lg:hidden">
                                 {{ <content.icon id="list" class="h-6 w-6 swap-off [:checked~*_&]:!-rotate-45 [:checked~*_&]:!opacity-0" ctx={ctx} /> }}
                                 {{ <content.icon id="x" class="h-5 w-5 swap-on [:checked~*_&]:!rotate-0 [:checked~*_&]:!opacity-100" ctx={ctx} /> }}
                             </label>
@@ -145,7 +147,7 @@
                         </div>
                     </div>
                     <div id="search-bar" class="hidden md:hidden pl-2 pr-2 pb-2 w-full">
-                        <label tabindex="0" class="input text-primary bg-primary-content w-full">
+                        <label tabindex="0" class="input bg-base-200 text-base-content w-full">
                             {{ <content.icon id="search" class="h-[1em] opacity-50" ctx={ctx} /> }}
                             <input id="mobile-search" type="search" class="search-input grow"
                                 placeholder="{{ <content.translate value="Search" ctx={ctx} /> }}">
@@ -180,7 +182,7 @@
                 <main
                     class="relative row-start-1 grid grid-cols-subgrid {% if hide_sidebar %}{% else %}lg:col-start-2{% endif %} m-4">
                     <div
-                        class="isolate grid max-w-2xl grid-cols-1 gap-10 mt-14 md:pt-6 md:pb-24 xl:max-w-4xl {% if hide_sidebar %}mx-auto{% else %}lg:ml-8{% endif %}">
+                        class="isolate grid max-w-2xl grid-cols-1 gap-10 mt-14 md:pt-6 md:pb-24 xl:max-w-4xl {% if hide_sidebar %}w-full mx-auto{% else %}lg:ml-8{% endif %}">
                         <!-- search results shown between header and content -->
                         <div tabindex="0"
                             class="search-results dropdown-content hidden bg-base-200 text-base-content rounded-box z-1 p-2 shadow-2xl list-none max-w-4xl flex-row lg:absolute lg:right-0 lg:mr-4 max-md:mt-10">
@@ -200,7 +202,7 @@
                     <div class="join mx-auto w-full justify-center mt-4 mb-4">
                         {% for pager in range(start=1, end=paginator.number_pagers+1) %}
                         <a href="{% if pager == 1 %}{{ paginator.first }}{% else %}{{ paginator.base_url }}{{ pager }}{% endif %}"
-                            class="join-item btn {% if paginator.current_index == pager %}btn-active btn-secondary{% endif %}"
+                            class="join-item btn {% if paginator.current_index == pager %}btn-active btn-primary{% endif %}"
                             aria-label="{{ pager }}">
                             {{ pager }}
                         </a>
@@ -213,7 +215,7 @@
                     {% endif %}
 
                     {% if not config.extra.footer?.hide %}
-                    <footer class="footer footer-horizontal footer-center bg-base-200 text-base-content rounded pt-6 gap-0">
+                    <footer class="footer footer-horizontal footer-center bg-[var(--ws-footer,var(--color-base-200))] text-base-content border-t border-base-300 pt-6 gap-0">
                         {% if config.extra.footer?.links %}
                         <nav class="grid grid-flow-col gap-4 mb-6">
                             {% for link in config.extra.footer?.links %}
@@ -224,10 +226,10 @@
                         </nav>
                         {% endif %}
                         <nav class="grid grid-flow-col gap-4 mb-6">
-                            {{ <content.social_links ctx={ctx} /> }}
+                            {{ <content.social_links icon_class="h-6.5 w-6.5" ctx={ctx} /> }}
                             {% if config.generate_feeds %}
                             <a href="{{ <content.base_path ctx={ctx} /> }}{% if lang != config.default_language %}{{ lang }}/{% endif %}atom.xml"
-                                title="RSS Feed" target="_blank">{{ <content.icon id="rss" class="h-8 w-8" ctx={ctx} />
+                                title="RSS Feed" target="_blank" class="ws-contact">{{ <content.icon id="rss" class="h-6.5 w-6.5" ctx={ctx} />
                                 }}</a>
                             {% endif %}
                         </nav>

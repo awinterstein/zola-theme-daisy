@@ -1,0 +1,373 @@
+/*
+ * Styles of the theme that are independent of the selected color scheme.
+ *
+ * There must not be any fixed colors in here, as the styles have to work with all color schemes. Use the DaisyUI variables, or
+ * a --ws- variable with a DaisyUI color as fallback (see winterstein-themes.css).
+ */
+
+/* Elements, as they are created from the markdown files */
+@layer base {
+    h1, h2, h3, h4, h5, h6 {
+        color: var(--ws-subheading, var(--color-base-content));
+        @apply font-bold;
+    }
+
+    h1, h2 {
+        color: var(--ws-heading, var(--color-base-content));
+
+        /* Page and section titles have a short bar above the text. */
+        &::before {
+            content: "";
+            background-color: var(--color-secondary);
+            @apply block w-14 h-1.5 mb-3.5;
+        }
+
+        &.text-center::before {
+            @apply mx-auto;
+        }
+    }
+
+    h1 {
+        @apply text-[1.8125rem]/[1.2] sm:text-[2.125rem]/[1.2];
+        @apply pb-4;
+    }
+
+    h2 {
+        @apply text-[1.5625rem]/[1.25];
+        @apply pt-6 pb-3;
+    }
+
+    h3 {
+        @apply text-[1.1875rem]/[1.3];
+        @apply pt-2 pb-2;
+    }
+
+    h4 {
+        @apply text-lg;
+    }
+
+    /* The titles of cards and search results are no section titles. Hence, they have no bar. */
+    .card-title, .search-results h2 {
+        color: var(--ws-subheading, var(--color-base-content));
+        @apply text-[1.1875rem]/[1.3];
+        @apply py-0;
+
+        &::before {
+            content: none;
+        }
+    }
+
+    .card-title {
+        --cardtitle-size: 1.1875rem;
+    }
+
+    p {
+        @apply pb-4;
+    }
+
+    main ul, ol {
+        @apply list-outside;
+        @apply pl-6; /* Indent the list elements. */
+        @apply mb-4; /* The bottom of the list should have a margin, like the paragraphs. */
+
+        /* Lists within a list, however, should not have a bottom margin. */
+        ul, ol {
+            @apply mb-0;
+        }
+    }
+
+    /* Disk style for all unordered lists within the "main" element of the site. */
+    main ul {
+        @apply list-disc;
+    }
+
+    /* Decimal style for all ordered lists within the "main" element of the site. */
+    main ol {
+        @apply list-decimal;
+    }
+
+    .tracking-wide {
+        @apply list-none;
+    }
+
+    blockquote {
+        p {
+            @apply py-0;
+        }
+
+        color: var(--ws-muted, color-mix(in oklab, var(--color-base-content) 85%, transparent));
+        @apply italic;
+        @apply border-l-2;
+        @apply border-base-content/30;
+        @apply pl-4;
+        @apply mb-4;
+    }
+
+    pre {
+        @apply p-4 mb-4;
+        @apply text-sm/[1.6];
+        @apply overflow-x-auto;
+        @apply @max-2xl:w-full; /* full width of the parent container; needed to aso shrink accordingly */
+        @apply border border-base-300;
+        @apply rounded-box;
+    }
+
+    /* Key words, technical terms and inline code */
+    strong, em, code {
+        color: var(--ws-key, var(--color-base-content));
+    }
+
+    code {
+        @apply text-[0.94em];
+        @apply wrap-anywhere;
+    }
+
+    pre code {
+        @apply text-[1em];
+        @apply wrap-normal;
+    }
+
+    mark {
+        @apply bg-accent;
+        @apply text-accent-content;
+    }
+
+    /* Links have the text color and are recognized by their underline. */
+    a {
+        @apply underline;
+    }
+
+    a:not([class]), .link {
+        color: var(--ws-subheading, var(--color-base-content));
+        text-decoration-color: var(--ws-link-accent, currentColor);
+        text-underline-offset: 3px;
+
+        &:hover {
+            color: var(--ws-link-accent, currentColor);
+            text-decoration-thickness: 3px;
+        }
+    }
+
+    /* Text with an own color within another element should not make it unreadable or look like something else. */
+    :is(h1, h2, h3, h4, h5, h6, a, mark, .badge) :is(strong, em, code), .badge a:not([class]) {
+        color: inherit;
+        text-decoration-color: currentColor;
+    }
+
+    kbd {
+        @apply kbd;
+    }
+
+    figure {
+        @apply w-full overflow-x-auto;
+    }
+
+    table {
+        @apply table table-zebra;
+        @apply mb-4;
+    }
+
+    hr {
+        @apply border-base-content/30;
+    }
+
+    .btn {
+        @apply no-underline;
+    }
+
+    .breadcrumbs {
+        a {
+            @apply no-underline;
+            @apply hover:underline;
+        }
+
+        ul {
+            @apply mx-0 px-0
+        }
+    }
+
+    .footnote-definition p {
+        @apply inline;
+    }
+
+    .search-results {
+        b {
+            @apply bg-primary;
+            @apply text-primary-content;
+        }
+
+        a {
+            @apply no-underline;
+        }
+    }
+
+    /* There should be no whitespace below the last paragraph within a tooltip. */
+    .tooltip-content p:last-of-type {
+        @apply mb-0 pb-0;
+    }
+}
+
+/*
+ * Adaptions of DaisyUI components. These rules are not in a layer, as they have to override the rules of DaisyUI.
+ */
+
+/* Primary buttons get an outline and another hover color, if the color scheme defines them. */
+.btn-primary {
+    --btn-border: var(--ws-link-accent, var(--btn-bg));
+
+    &:hover {
+        --btn-bg: var(--ws-primary-hover, color-mix(in oklab, var(--color-primary) 85%, var(--color-primary-content)));
+    }
+}
+
+/* Soft badges have the normal text color, as most theme colors are not readable on the soft background. */
+.badge-soft {
+    --soft-color: var(--badge-color);
+    border-color: var(--soft-color);
+    color: var(--color-base-content);
+
+    svg {
+        color: var(--soft-color);
+    }
+
+    &.badge-primary {
+        --soft-color: var(--ws-link-accent, var(--color-primary));
+    }
+}
+
+/* The default color of the table headers is too pale in many color schemes. */
+table :where(thead, tfoot) {
+    color: var(--ws-muted, color-mix(in oklab, var(--color-base-content) 85%, transparent));
+}
+
+/* The active menu item has the same color in the sidebar and drawer as in the navigation bar. */
+.menu {
+    --menu-active-bg: var(--color-secondary);
+    --menu-active-fg: var(--color-secondary-content);
+}
+
+/*
+ * Own components, for which there are no suitable ones in DaisyUI
+ */
+
+/* Less important text, like dates or the breadcrumbs */
+.ws-muted {
+    color: var(--ws-muted, color-mix(in oklab, var(--color-base-content) 85%, transparent));
+}
+
+/* Outlined tag, to be used together with the class "badge" */
+.ws-tag {
+    --badge-bg: transparent;
+    height: auto;
+    padding: 0.25rem 0.75rem;
+    border: 1.5px solid var(--color-accent);
+    color: var(--color-base-content);
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background-color 0.15s;
+
+    &:hover {
+        --badge-bg: color-mix(in srgb, var(--color-accent) 20%, transparent);
+    }
+
+    /* the number of pages with that tag */
+    sup {
+        color: var(--ws-muted, color-mix(in oklab, var(--color-base-content) 85%, transparent));
+        font-weight: 400;
+        margin-left: -0.25rem;
+    }
+
+    &.badge-lg {
+        padding: 0.25rem 0.875rem;
+        font-size: 0.9375rem;
+    }
+}
+
+/* Contact icons */
+.ws-contact {
+    transition: color 0.15s;
+
+    &:hover {
+        color: var(--color-accent);
+    }
+}
+
+/* Navigation bar */
+.ws-nav {
+    --focus-color: var(--ws-nav-focus, var(--color-primary-content));
+    --focus-offset: 1px;
+
+    /* The panels of the dropdown menus are no part of the bar itself. */
+    .dropdown-content {
+        --focus-color: initial;
+    }
+
+    /* Buttons and menu items get a soft tint of the text color. */
+    .btn-ghost:not(.btn-active):is(:hover, :active, :focus-visible) {
+        --btn-bg: transparent;
+        --btn-border: transparent;
+        --btn-shadow: "";
+        --btn-fg: currentColor;
+    }
+
+    .btn-ghost:not(.btn-active):hover {
+        --btn-bg: color-mix(in srgb, currentColor 15%, transparent);
+    }
+
+    .menu :is(li, details) > :is(a, summary) {
+        color: var(--color-primary-content);
+        border-radius: var(--radius-field);
+        font-size: 0.9375rem;
+        text-decoration: none;
+
+        &:is(:active, :focus-visible) {
+            background-color: transparent;
+        }
+
+        &:hover {
+            background-color: color-mix(in srgb, currentColor 15%, transparent);
+        }
+
+        &[aria-current] {
+            background-color: var(--color-secondary);
+            color: var(--color-secondary-content);
+            font-weight: 600;
+        }
+    }
+}
+
+/* Keyboard focus */
+:is(a, button, summary, [role="button"], .btn, .badge):focus-visible, .input:focus-within {
+    outline: 3px solid var(--focus-color, var(--ws-focus, var(--color-base-content)));
+    outline-offset: var(--focus-offset, 3px);
+}
+
+a:not([class]):focus-visible, .link:focus-visible, .ws-contact:focus-visible {
+    border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ws-tag, .ws-contact, .btn, .card {
+        transition: none;
+    }
+}
+
+/* Workaround for bug in DaisyUI regarding modal focus, see https://github.com/saadeghi/daisyui/issues/3440 */
+@layer utilities {
+    .modal {
+        transition:
+            translate 0.3s ease-out,
+            background-color 0.3s ease-out,
+            opacity 0.1s ease-out;
+
+        @starting-style {
+
+            &.modal-open,
+            &[open],
+            &:target {
+                visibility: visible;
+            }
+        }
+    }
+}

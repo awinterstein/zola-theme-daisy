@@ -6,7 +6,7 @@
 {% if paginator %}{% set pages = paginator.pages %}{% else %}{% set pages = term.pages %}{% endif %}
 
 <div class="flex flex-col items-center mt-10">
-    <h1 class="">{{ <content.translate value={term.name} ctx={ctx} /> | title }}</h1>
+    <h1 class="text-center">{{ <content.translate value={term.name} ctx={ctx} /> | title }}</h1>
     <p>{{ <content.cards pages={pages} ctx={ctx} /> }}</p>
 </div>
 
