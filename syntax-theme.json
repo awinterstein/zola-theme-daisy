@@ -1,0 +1,41 @@
+{
+    "$comment": "Used by Zola when generating the site, to assign the parts of code blocks to four CSS classes (numbered in the order of the rules below). The colors are only markers, the actual ones are set in src/css/syntax-highlight.css. See https://www.getzola.org/documentation/content/syntax-highlighting/#adding-extra-grammars-and-themes",
+    "name": "daisy",
+    "type": "light",
+    "colors": {
+        "editor.foreground": "#000000",
+        "editor.background": "#ffffff"
+    },
+    "tokenColors": [
+        {
+            "name": "Comments (class z-1)",
+            "scope": ["comment", "punctuation.definition.comment", "meta.diff.header", "meta.diff.range"],
+            "settings": { "foreground": "#000001" }
+        },
+        {
+            "name": "Strings (class z-2)",
+            "scope": ["string", "punctuation.definition.string", "constant.character.escape", "markup.inserted", "punctuation.definition.inserted", "markup.inline.raw", "markup.fenced_code.block"],
+            "settings": { "foreground": "#000002" }
+        },
+        {
+            "name": "Keywords (class z-3)",
+            "scope": ["keyword", "storage", "constant.language", "entity.name.tag", "markup.heading", "entity.name.section", "markup.deleted", "punctuation.definition.deleted"],
+            "settings": { "foreground": "#000003" }
+        },
+        {
+            "name": "Functions (class z-4)",
+            "scope": ["entity.name.function", "support.function", "entity.other.attribute-name", "markup.bold", "markup.italic"],
+            "settings": { "foreground": "#000004" }
+        },
+        {
+            "name": "Everything else keeps the text color",
+            "scope": ["keyword.operator", "meta.embedded", "source.embedded"],
+            "settings": { "foreground": "#000000" }
+        },
+        {
+            "name": "Operators that are words",
+            "scope": ["keyword.operator.new", "keyword.operator.expression", "keyword.operator.logical.python", "keyword.operator.sizeof"],
+            "settings": { "foreground": "#000003" }
+        }
+    ]
+}

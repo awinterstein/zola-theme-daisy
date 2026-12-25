@@ -1,6 +1,6 @@
 # Required by the theme
 language_locale = "hu_HU"
-language_date_format = "%Y. %b. %-e."
+language_date_format = "y. MMM d." # Unicode (UTS 35) date pattern
 
 words = "szó"
 minute = "perc"

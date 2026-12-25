@@ -206,12 +206,6 @@
     }
 }
 
-/* Color definitions for the syntax highlighting */
-.z-code {
-    @apply text-base-content;
-    @apply bg-base-200;
-}
-
 /* Color scheme-specific overrides */
 [data-theme="winterstein-light"],[data-theme="winterstein-dark"] {
     h1, h2, h3, h4, h5, h6 {

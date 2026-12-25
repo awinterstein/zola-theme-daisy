@@ -2,19 +2,13 @@ name = "Daisy"
 description = "Beautiful and fast responsive theme based on TailwindCSS and DaisyUI."
 license = "MIT"
 homepage = "https://codeberg.org/winterstein/zola-theme-daisy"
-min_version = "0.19.0" # The minimum version of Zola required
+min_version = "0.23.5" # The minimum version of Zola required
 demo = "https://zola-daisy.winterstein.biz" # Live demo URL
 tags = ["multilingual", "responsive", "search"]
 
 [author]
 name = "Adrian Winterstein"
 homepage = "https://www.winterstein.biz"
-
-[markdown]
-# Whether to do syntax highlighting
-# Theme can be customized by setting the `highlight_theme` variable to a theme supported by Zola
-highlight_code = true
-highlight_theme = "css"
 
 # Any variable there can be overridden in the end user `config.toml`
 # You don't need to prefix variables by the theme name but as this will

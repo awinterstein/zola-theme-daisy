@@ -1,5 +1,5 @@
-{% macro link_to_translated_page(page, language_code, class="") %}
-    {% set base_path = content::base_path() %}
+{% component translation.link_to_translated_page(page, language_code, class="", ctx) %}
+    {% set base_path %}{{ <content.base_path ctx={ctx} /> }}{% endset %}
 
     {% if page %}
         {% for item in page.translations %}
@@ -8,25 +8,24 @@
             {% endif %}
         {% endfor %}
         {% if not translation_url %}
-            {% if language_code == config.default_language %}
+            {% if language_code == ctx.config.default_language %}
                 {% set translation_url = base_path %}
             {% else %}
                 {% set translation_url = base_path ~ language_code %}
             {% endif %}
         {% endif %}
     {% else %}
-        {% if language_code == config.default_language %}
+        {% if language_code == ctx.config.default_language %}
             {% set translation_url = base_path %}
         {% else %}
             {% set translation_url = base_path ~ language_code ~ '/' %}
         {% endif %}
-        {% if not current_path %}{% set current_path = "" %}{% endif %}{# no current path on 404 error page, for example #}
-        {% set trimmed_path = current_path | trim_start_matches(pat='/') | trim_start_matches(pat=lang) | trim_start_matches(pat='/') | trim_end_matches(pat='/') %}
+        {% set trimmed_path = ctx.current_path | trim_start(pat='/') | trim_start(pat=ctx.lang) | trim_start(pat='/') | trim_end(pat='/') %}
         {% set translation_url = translation_url ~ trimmed_path %}
     {% endif %}
 
     {#- Load translations for this other language from i18n directory (preferred site directory, fallback theme directory) -#}
     {%- set i18n_other = load_data(path="themes/daisy/i18n/" ~ language_code ~ ".toml", required=true) -%}
     {%- set i18n_other_user = load_data(path="i18n/" ~ language_code ~ '.toml', required=false) -%}
-    <a href="{{ translation_url | safe}}" class="{{ class }}">{{ i18n_other_user.language_name | default(value=i18n_other.language_name) }}</a>
-{% endmacro %}
+    <a href="{{ translation_url | safe}}" class="{{ class }}">{{ i18n_other_user?.language_name | default(value=i18n_other.language_name) }}</a>
+{% endcomponent translation.link_to_translated_page %}

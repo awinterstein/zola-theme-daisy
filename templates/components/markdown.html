@@ -1,0 +1,17 @@
+{#-
+    Components for the markdown files of a website.
+
+    They do not have a namespace and no 'ctx' parameter, so that they are easy to use in the content. Their output must not
+    contain any line breaks. Otherwise, the markdown parser would handle it as a block and not as part of the text.
+-#}
+
+{% component icon(type) %}{{ <content.icon id={type} /> }}{% endcomponent icon %}
+
+{% component badge_info(icon=false) %}<span class="badge badge-soft badge-info">{% if icon %}{{ <content.icon id="info" /> }} {% endif %}<span>{{ body | safe }}</span></span>{% endcomponent badge_info %}
+{% component badge_success(icon=false) %}<span class="badge badge-success">{% if icon %}{{ <content.icon id="success" /> }} {% endif %}<span>{{ body | safe }}</span></span>{% endcomponent badge_success %}
+{% component badge_warning(icon=false) %}<span class="badge badge-warning">{% if icon %}{{ <content.icon id="warning" /> }} {% endif %}<span>{{ body | safe }}</span></span>{% endcomponent badge_warning %}
+{% component badge_error(icon=false) %}<span class="badge badge-error">{% if icon %}{{ <content.icon id="error" /> }} {% endif %}<span>{{ body | safe }}</span></span>{% endcomponent badge_error %}
+{% component badge_primary() %}<span class="badge badge-soft badge-primary"><span>{{ body | safe }}</span></span>{% endcomponent badge_primary %}
+{% component badge_secondary() %}<span class="badge badge-secondary"><span>{{ body | safe }}</span></span>{% endcomponent badge_secondary %}
+{% component badge_accent() %}<span class="badge badge-accent"><span>{{ body | safe }}</span></span>{% endcomponent badge_accent %}
+{% component badge_neutral() %}<span class="badge badge-neutral"><span>{{ body | safe }}</span></span>{% endcomponent badge_neutral %}

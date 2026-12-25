@@ -1,6 +1,6 @@
 # Required by the theme
 language_locale = "en_GB"
-language_date_format = "%v"
+language_date_format = "d-MMM-y" # Unicode (UTS 35) date pattern
 
 read = "Read"
 words = "words"

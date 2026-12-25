@@ -1,8 +1,8 @@
 # use the alpine linux container as the basis
-FROM alpine
+FROM alpine:3.25
 
-# install the zola executable into the container
-RUN apk add zola
+# install the zola executable into the container (pinned, as new minor versions of zola might be incompatible)
+RUN apk add "zola~0.23"
 
 # install libc compatibility for tailwindcss
 RUN apk add libc6-compat

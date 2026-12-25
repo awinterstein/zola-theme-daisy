@@ -1,6 +1,6 @@
 # Required by the theme
 language_locale = "de_DE"
-language_date_format = "%d. %B %Y"
+language_date_format = "dd. MMMM y" # Unicode (UTS 35) date pattern
 
 words = "Wörter"
 minute = "Minute"

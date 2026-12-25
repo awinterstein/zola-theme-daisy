@@ -10,7 +10,7 @@
     </div>
 
     <div class="flex justify-center">
-        <a href="{{ content::base_path() }}" class="btn btn-primary">Back to Homepage</a>
+        <a href="{{ <content.base_path ctx={ctx} /> }}" class="btn btn-primary">Back to Homepage</a>
     </div>
 </div>
 {% endblock %}
