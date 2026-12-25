@@ -47,8 +47,13 @@
         default_theme = '{{ config.extra.daisyui_theme_dark }}'
         {% endif %}
 
+        {% if config.extra.enable_theme_switching -%}
         // try to get theme from local storage and set it (or the default theme) to the HTML element
         const theme = localStorage.getItem('theme') || default_theme;
+        {%- else -%}
+        // always use the default theme, as a previously saved theme could not be changed by the visitor
+        const theme = default_theme;
+        {%- endif %}
         document.documentElement.setAttribute("data-theme", theme);
 
         // execute code after the DOM content was loaded
