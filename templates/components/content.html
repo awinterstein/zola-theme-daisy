@@ -41,7 +41,7 @@
 
 
 {% component content.navbar_button(entry, text_class="", ctx) %}
-{% set text = ctx.i18n[entry.i18n_key] | title %}
+{% set text = ctx.i18n[entry.i18n_key] %}
 {% if ctx.lang == ctx.config.default_language %}{% set language_url_part = '' %}{% else %}{% set language_url_part = ctx.lang ~ '/' %}{% endif %} {# Empty for default language and language for others. #}
 
 {% if ctx.current_path and ((entry.url !="" and entry.url in ctx.current_path) or (entry.url=="" and ctx.current_path | trim_end(pat=ctx.lang ~'/') | trim_end(pat='/' )=="" )) %}
@@ -53,7 +53,7 @@
 
 {% if entry.submenu %}
 <details name="Navbar Menu">
-    <summary class="{{ button_class }}">{{ text }}</summary>
+    <summary class="capitalize {{ button_class }}">{{ text }}</summary>
     <ul class="bg-primary text-primary-content z-1 w-52 p-2 rounded-none rounded-b-lg shadow-sm overflow-auto">
         {% for subentry in entry.submenu %}
             <li>{{ <content.navbar_button entry={subentry} text_class={text_class} ctx={ctx} /> }}</li>
@@ -61,7 +61,7 @@
     </ul>
 </details>
 {% else %}
-<a href="{{ <content.base_path ctx={ctx} /> }}{{ language_url_part }}{{ entry.url }}" class="{{ button_class }}">
+<a href="{{ <content.base_path ctx={ctx} /> }}{{ language_url_part }}{{ entry.url }}" class="capitalize {{ button_class }}">
         <span class="{{ text_class }}">{{ text }}</span>
 </a>
 {% endif %}
@@ -69,7 +69,7 @@
 
 
 {% component content.drawer_button(entry, ctx) %}
-{% set text = ctx.i18n[entry.i18n_key] | title %}
+{% set text = ctx.i18n[entry.i18n_key] %}
 {%if ctx.lang == ctx.config.default_language %}{% set language_url_part = '' %}{% else %}{% set language_url_part = ctx.lang ~ '/' %}{% endif %} {# Empty for default language and language for others. #}
 
 {% if ctx.current_path and ((entry.url !="" and entry.url in ctx.current_path) or (entry.url=="" and ctx.current_path | trim_end(pat=ctx.lang ~'/') | trim_end(pat='/' )=="" )) %}
@@ -81,7 +81,7 @@
 
 {% if entry.submenu %}
 <details{% if selected %} open{% endif %}>
-    <summary class="link no-underline">{{ text }}</summary>
+    <summary class="link no-underline capitalize">{{ text }}</summary>
     <ul>
         {% for subentry in entry.submenu %}
         <li>
@@ -91,7 +91,7 @@
     </ul>
 </details>
 {% else %}
-<a href="{{ <content.base_path ctx={ctx} /> }}{{ language_url_part }}{{ entry.url }}" class="link no-underline {% if selected %}menu-active{% endif %}">
+<a href="{{ <content.base_path ctx={ctx} /> }}{{ language_url_part }}{{ entry.url }}" class="link no-underline capitalize {% if selected %}menu-active{% endif %}">
         {{ text }}
 </a>
 {% endif %}
