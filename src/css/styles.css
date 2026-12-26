@@ -10,6 +10,11 @@
     h1, h2, h3, h4, h5, h6 {
         color: var(--ws-subheading, var(--color-base-content));
         @apply font-bold;
+
+        /* Long words should not make the page wider than the screen of a phone. */
+        hyphens: auto;
+        hyphenate-limit-chars: 20;
+        overflow-wrap: break-word;
     }
 
     h1, h2 {
@@ -217,6 +222,17 @@
 
     &:hover {
         --btn-bg: var(--ws-primary-hover, color-mix(in oklab, var(--color-primary) 85%, var(--color-primary-content)));
+    }
+}
+
+/* Badges can contain whole sentences, which need multiple lines on small screens. */
+.badge {
+    height: auto;
+    min-height: var(--size);
+    padding-block: 1px;
+
+    svg {
+        flex-shrink: 0;
     }
 }
 
