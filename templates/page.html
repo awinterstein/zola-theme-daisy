@@ -58,7 +58,7 @@
 <div class="flex flex-wrap gap-2 mb-6">
     {% for taxonomy, elements in page.taxonomies %}
     {% for element in elements %}
-    <a href="{{ get_taxonomy_url(kind=taxonomy, term=element, lang=lang) }}" class="badge ws-tag">{{ <content.translate value={element} ctx={ctx} /> }}</a>
+    <a href="{{ get_taxonomy_url(kind=taxonomy, term=element, lang=lang) }}" class="badge ws-tag">{{ <content.icon id="tag" class="mr-0!" ctx={ctx} /> }}{{ <content.translate value={element} ctx={ctx} /> }}</a>
     {% endfor %}
     {% endfor %}
 </div>

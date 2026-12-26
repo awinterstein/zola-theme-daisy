@@ -171,7 +171,7 @@
             <div class="flex flex-wrap gap-2 mb-2">
             {% for taxonomy, elements in page.taxonomies %}
             {% for element in elements %}
-            <a href="{{ get_taxonomy_url(kind=taxonomy, term=element, lang=ctx.lang) }}" class="badge ws-tag">{{ <content.translate value={element} ctx={ctx} /> }}</a>
+            <a href="{{ get_taxonomy_url(kind=taxonomy, term=element, lang=ctx.lang) }}" class="badge ws-tag">{{ <content.icon id="tag" class="mr-0!" ctx={ctx} /> }}{{ <content.translate value={element} ctx={ctx} /> }}</a>
             {% endfor %}
             {% endfor %}
             </div>
@@ -187,8 +187,8 @@
 {% endcomponent content.cards %}
 
 
-{# Shows a taxonomy term as a tag, by default with the number of its pages and without an icon #}
-{% component content.term(term, show_count=true, icon_id="", ctx) %}
+{# Shows a taxonomy term as a tag, by default with the number of its pages and an icon. No icon is shown, if 'icon_id' is empty. #}
+{% component content.term(term, show_count=true, icon_id="tag", ctx) %}
 <a href="{{ <content.base_path ctx={ctx} /> }}{{term.path | trim_start(pat="/") }}" class="badge badge-lg ws-tag">
     {% if icon_id %}{{ <content.icon id={icon_id} class="mr-0!" ctx={ctx} /> }}{% endif %}
     {{ <content.translate value={term.name} ctx={ctx} /> }}{% if show_count %} <sup>{{ term.pages | length }}</sup>{% endif %}
