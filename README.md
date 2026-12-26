@@ -159,7 +159,7 @@ links = [
 ]
 ```
 
-The value of the `i18n_key` must be in the `i18n` files for your languages (see [en.toml](i18n/en.toml), for example).
+The value of the `i18n_key` should be in the `i18n` files for your languages (see [en.toml](i18n/en.toml), for example). If there is no translation, the key itself is shown.
 
 ### Footer
 
@@ -177,7 +177,7 @@ links = [
 ]
 ```
 
-The value of the `i18n_key` must be in the `i18n` files for your languages (see [en.toml](i18n/en.toml), for example). If the parameter `no_translation` is set to true, than the URL is not adapted to contain the current language code. This is needed for external links or something like the `sitemap.xml` in the example, that is not translated within your website.
+The value of the `i18n_key` should be in the `i18n` files for your languages (see [en.toml](i18n/en.toml), for example). If there is no translation, the key itself is shown. If the parameter `no_translation` is set to true, than the URL is not adapted to contain the current language code. This is needed for external links or something like the `sitemap.xml` in the example, that is not translated within your website.
 
 #### Social Icons
 
@@ -274,6 +274,16 @@ The theme includes the font [Inter](https://rsms.me/inter/) (see its [license](s
     --font-sans: Georgia, serif;
 }
 ```
+
+### Demo Website
+
+The theme repository contains a small demo website (the file `zola.toml` and the directory `content`). Hence, you can run Zola directly in the directory of the theme, to see the effects of changes to the theme:
+
+```bash
+zola serve
+```
+
+The files of the demo website are ignored, when the theme is used by another website. The demo website is also needed for the theme to be listed in the [theme gallery of Zola](https://www.getzola.org/themes/).
 
 ## Upgrading from Version 1
 

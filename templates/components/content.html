@@ -41,7 +41,7 @@
 
 
 {% component content.navbar_button(entry, text_class="", ctx) %}
-{% set text = ctx.i18n[entry.i18n_key] %}
+{% set text = ctx.i18n[entry.i18n_key] | default(value=entry.i18n_key) %}
 {% if ctx.lang == ctx.config.default_language %}{% set language_url_part = '' %}{% else %}{% set language_url_part = ctx.lang ~ '/' %}{% endif %} {# Empty for default language and language for others. #}
 
 {% if ctx.current_path and ((entry.url !="" and entry.url in ctx.current_path) or (entry.url=="" and ctx.current_path | trim_end(pat=ctx.lang ~'/') | trim_end(pat='/' )=="" )) %}
@@ -69,7 +69,7 @@
 
 
 {% component content.drawer_button(entry, ctx) %}
-{% set text = ctx.i18n[entry.i18n_key] %}
+{% set text = ctx.i18n[entry.i18n_key] | default(value=entry.i18n_key) %}
 {%if ctx.lang == ctx.config.default_language %}{% set language_url_part = '' %}{% else %}{% set language_url_part = ctx.lang ~ '/' %}{% endif %} {# Empty for default language and language for others. #}
 
 {% if ctx.current_path and ((entry.url !="" and entry.url in ctx.current_path) or (entry.url=="" and ctx.current_path | trim_end(pat=ctx.lang ~'/') | trim_end(pat='/' )=="" )) %}

@@ -1,8 +1,9 @@
 
 {#- Load translations from i18n directory (theme directory and optionally the site directory) -#}
-{%- set i18n = load_data(path="themes/daisy/i18n/" ~ lang ~ ".toml", required=true) -%}
+{#- The file in the theme directory is optional, if there is one in the site directory (e.g., when building the theme's own demo website) -#}
 {%- set i18n_user = load_data(path="i18n/" ~ lang ~ '.toml', required=false) -%}
-{%- set i18n = {...i18n, ...(i18n_user or {})} -%}
+{%- set i18n = load_data(path="themes/daisy/i18n/" ~ lang ~ ".toml", required=not i18n_user) -%}
+{%- set i18n = {...(i18n or {}), ...(i18n_user or {})} -%}
 
 {#- Load icons from the root directory (preferred site directory, fallback theme directory) -#}
 {%- set icons = load_data(path="icons.toml", required=false) -%}
@@ -221,7 +222,7 @@
                             {% for link in config.extra.footer?.links %}
                             <a class="link link-hover"
                                 href="{{ <content.base_path ctx={ctx} /> }}{% if lang != config.default_language and not link.no_translation %}{{ lang }}/{% endif %}{{ link.url}}">{{
-                                i18n[link.i18n_key] }}</a>
+                                i18n[link.i18n_key] | default(value=link.i18n_key) }}</a>
                             {% endfor %}
                         </nav>
                         {% endif %}

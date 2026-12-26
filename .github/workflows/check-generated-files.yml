@@ -20,3 +20,5 @@ jobs:
             echo "::error title=Changed files::There are changed files in the repository after build"
             exit 1
           fi
+      - name: Build demo website
+        run: docker run --rm -v "$PWD":/source -w /source develop-zola-tailwindcss zola build

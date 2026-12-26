@@ -1,0 +1,84 @@
+# Configuration of the small demo website in this repository (see the directory `content`).
+# It is only used, if the theme is built on its own, and ignored by the websites using the theme.
+# The default settings of the theme are in the file `theme.toml`.
+
+base_url = "https://zola-daisy.winterstein.biz"
+
+title = "Daisy Theme"
+description = "Small demo website for the Daisy theme for Zola."
+
+default_language = "en"
+minify_html = true
+build_search_index = true
+
+taxonomies = [
+    { name = "tags" },
+]
+
+[search]
+index_format = "elasticlunr_json"
+
+[markdown.highlighting]
+style = "class"
+theme = "daisy"
+extra_themes = ["syntax-theme.json"]
+
+[extra]
+enable_theme_switching = true
+
+daisyui_theme_light = "light"
+daisyui_theme_dark = "dark"
+
+# The same list as in the file `theme.toml`, as that one is not read when the theme is built on its own
+themes = [
+    { identifier = "light", name = "Light" },
+    { identifier = "dark", name = "Dark" },
+    { identifier = "cupcake", name = "Cupcake" },
+    { identifier = "bumblebee", name = "Bumblebee" },
+    { identifier = "emerald", name = "Emerald" },
+    { identifier = "corporate", name = "Corporate" },
+    { identifier = "synthwave", name = "Synthwave" },
+    { identifier = "retro", name = "Retro" },
+    { identifier = "cyberpunk", name = "Cyberpunk" },
+    { identifier = "valentine", name = "Valentine" },
+    { identifier = "halloween", name = "Halloween" },
+    { identifier = "garden", name = "Garden" },
+    { identifier = "forest", name = "Forest" },
+    { identifier = "aqua", name = "Aqua" },
+    { identifier = "lofi", name = "Lofi" },
+    { identifier = "pastel", name = "Pastel" },
+    { identifier = "fantasy", name = "Fantasy" },
+    { identifier = "wireframe", name = "Wireframe" },
+    { identifier = "black", name = "Black" },
+    { identifier = "luxury", name = "Luxury" },
+    { identifier = "dracula", name = "Dracula" },
+    { identifier = "cmyk", name = "CMYK" },
+    { identifier = "autumn", name = "Autumn" },
+    { identifier = "business", name = "Business" },
+    { identifier = "acid", name = "Acid" },
+    { identifier = "lemonade", name = "Lemonade" },
+    { identifier = "night", name = "Night" },
+    { identifier = "coffee", name = "Coffee" },
+    { identifier = "winter", name = "Winter" },
+    { identifier = "dim", name = "Dim" },
+    { identifier = "nord", name = "Nord" },
+    { identifier = "sunset", name = "Sunset" },
+    { identifier = "caramellatte", name = "Caramellatte" },
+    { identifier = "abyss", name = "Abyss" },
+    { identifier = "silk", name = "Silk" },
+    { identifier = "winterstein-light", name = "Winterstein Light" },
+    { identifier = "winterstein-dark", name = "Winterstein Dark" },
+]
+
+[extra.navbar]
+links = [
+    { url = "blog", i18n_key = "posts" },
+    { url = "tags", i18n_key = "tags" },
+]
+
+[extra.footer]
+notice = 'Powered by <a href="https://www.getzola.org">Zola</a>, <a href="https://tailwindcss.com">TailwindCSS</a> & <a href="https://daisyui.com">DaisyUI</a>'
+
+[extra.social]
+codeberg = "https://codeberg.org/winterstein/zola-theme-daisy"
+github = "https://github.com/awinterstein/zola-theme-daisy"
