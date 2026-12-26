@@ -190,7 +190,7 @@
 {# Shows a taxonomy term as a tag, by default with the number of its pages and without an icon #}
 {% component content.term(term, show_count=true, icon_id="", ctx) %}
 <a href="{{ <content.base_path ctx={ctx} /> }}{{term.path | trim_start(pat="/") }}" class="badge badge-lg ws-tag">
-    {% if icon_id %}{{ <content.icon id={icon_id} class="mr-0" ctx={ctx} /> }}{% endif %}
+    {% if icon_id %}{{ <content.icon id={icon_id} class="mr-0!" ctx={ctx} /> }}{% endif %}
     {{ <content.translate value={term.name} ctx={ctx} /> }}{% if show_count %} <sup>{{ term.pages | length }}</sup>{% endif %}
 </a>
 {% endcomponent content.term %}
